@@ -7,12 +7,12 @@
 #include <cmath>
 #include <cstring>
 
-// ==================== Настройка для работы с русским языком ====================
+//  Настройка для работы с русским языком 
 void setup_russian_locale() {
     setlocale(LC_ALL, "ru_RU.UTF-8");
 }
 
-// ==================== 1. Наивный алгоритм ====================
+//1. Наивный алгоритм
 size_t str_find(const std::string& str, const std::string& substr) {
     if (substr.empty()) return 0;
     if (substr.size() > str.size()) return std::string::npos;
@@ -29,7 +29,7 @@ size_t str_find(const std::string& str, const std::string& substr) {
     return std::string::npos;
 }
 
-// ==================== 2. Алгоритм Рабина-Карпа ====================
+// Алгоритм Рабина-Карпа
 size_t rk_find(const std::string& str, const std::string& substr) {
     if (substr.empty()) return 0;
     if (substr.size() > str.size()) return std::string::npos;
@@ -77,7 +77,7 @@ size_t rk_find(const std::string& str, const std::string& substr) {
     return std::string::npos;
 }
 
-// ==================== 3. Алгоритм Кнута-Морриса-Пратта ====================
+//Алгоритм Кнута-Морриса-Пратта
 std::vector<size_t> compute_prefix_function(const std::string& pattern) {
     std::vector<size_t> pi(pattern.size(), 0);
 
@@ -123,12 +123,12 @@ size_t kmp_find(const std::string& str, const std::string& substr) {
     return std::string::npos;
 }
 
-// ==================== 4. Стандартный метод ====================
+// Стандартный метод
 size_t std_find(const std::string& str, const std::string& substr) {
     return str.find(substr);
 }
 
-// ==================== Тестирование корректности ====================
+//Тестирование корректности 
 void test_correctness() {
     struct TestCase {
         std::string str;
@@ -175,7 +175,7 @@ void test_correctness() {
     std::cout << std::endl;
 }
 
-// ==================== Производительность ====================
+// Производительность 
 class Timer {
 public:
     Timer() : start_(std::chrono::high_resolution_clock::now()) {}
@@ -272,7 +272,7 @@ void benchmark() {
     }
 }
 
-// ==================== Оптимизированная версия для задания 5* ====================
+// Оптимизированная версия для задания 5* 
 size_t rk_find_optimized(const std::string& str, const std::string& substr) {
     if (substr.empty()) return 0;
     if (substr.size() > str.size()) return std::string::npos;
@@ -341,25 +341,14 @@ void benchmark_optimized() {
     std::cout << "Ускорение:          " << std::setw(10) << (original_time / optimized_time) << "x\n";
 }
 
-// ==================== main ====================
 int main() {
     // Настройка русской локали для корректного вывода
     setup_russian_locale();
 
-    std::cout << "╔══════════════════════════════════════════════════════════════╗\n";
-    std::cout << "║     Лабораторная работа: Алгоритмы поиска подстроки         ║\n";
-    std::cout << "╚══════════════════════════════════════════════════════════════╝\n\n";
 
     test_correctness();
     benchmark();
 
-    // Дополнительный тест для оптимизированной версии (задание со звездочкой)
-    std::cout << "\n╔══════════════════════════════════════════════════════════════╗\n";
-    std::cout << "║                Задание 5* (со звездочкой)                    ║\n";
-    std::cout << "╚══════════════════════════════════════════════════════════════╝\n";
-    benchmark_optimized();
-
-    std::cout << "\nНажмите Enter для выхода...";
     std::cin.get();
 
     return 0;
